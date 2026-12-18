@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GoldVision | Prediction Result</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        nav {
+            padding: 25px 8%;
+            border-bottom: 1px solid #39301c;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: #d4af37;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 75px auto;
+            padding: 50px 30px;
+            text-align: center;
+            background: #15130e;
+            border: 1px solid #80651c;
+            border-radius: 18px;
+            box-shadow: 0 0 30px #493b17;
+        }
+
+        h1 {
+            color: #d4af37;
+            font-size: 36px;
+            margin-bottom: 25px;
+        }
+
+        .result {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 30px 0;
+            color: #ffe08a;
+        }
+
+        .message {
+            font-size: 18px;
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .price {
+            font-size: 25px;
+            color: #d4af37;
+            margin: 20px;
+        }
+
+        .date {
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #b8860b, #ffe08a);
+            color: black;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            color: #888;
+            padding: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">GOLDVISION</div>
+    <a href="/">Home</a>
+</nav>
+
+<div class="container">
+
+    <h1>Prediction Result</h1>
+
+    <p>Your Gold Market Prediction is:</p>
+
+    <div class="result">
+        {{ prediction }}
+    </div>
+
+    <div class="message">
+        {{ message }}
+    </div>
+
+    <div class="price">
+        Latest Gold Price: ${{ "%.2f"|format(price|float) }}
+    </div>
+
+    <p class="date">
+        Data Date: {{ date }}
+    </p>
+
+    <a href="/predict" class="btn">
+        PREDICT AGAIN
+    </a>
+
+    <br><br>
+
+    <a href="/" style="color:#d4af37;text-decoration:none;">
+        ← Back to Home
+    </a>
+
+</div>
+
+<footer>
+    GoldVision | Gold Price Trend Prediction using Machine Learning
+</footer>
+
+</body>
+</html>

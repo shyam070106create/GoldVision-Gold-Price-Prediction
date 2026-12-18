@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoldVision | Gold Price Prediction</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            border-bottom: 1px solid #39301c;
+        }
+
+        .logo {
+            color: #d4af37;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 70px 9%;
+            gap: 30px;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .gold {
+            color: #d4af37;
+        }
+
+        .hero p {
+            color: #aaa;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero img {
+            width: 43%;
+            max-width: 480px;
+            border-radius: 20px;
+            box-shadow: 0 0 35px #80651c;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #b8860b, #ffe08a);
+            color: black;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .price-section {
+            text-align: center;
+            padding: 65px 20px;
+            background: #15130e;
+        }
+
+        .price-section h2 {
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 42px;
+            color: #ffe08a;
+            margin: 15px;
+        }
+
+        .date {
+            color: #aaa;
+        }
+
+        .about {
+            text-align: center;
+            padding: 65px 10%;
+        }
+
+        .about h2 {
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            border-top: 1px solid #39301c;
+        }
+
+        @media(max-width: 750px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero img {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">GOLDVISION</div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/predict">Prediction</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h1>
+            Discover the Future of
+            <span class="gold">Gold Prices</span>
+        </h1>
+
+        <p>
+            Explore gold market trends using Machine Learning.
+            Our GoldVision prediction system uses historical
+            gold market data and Random Forest technology
+            to predict the future direction of gold prices.
+        </p>
+
+        <a href="/predict" class="btn">START PREDICTION →</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?w=900"
+         alt="Gold bars">
+</section>
+
+<section class="price-section">
+
+    <h2>LAST AVAILABLE GOLD PRICE</h2>
+
+    <div class="price">
+        ${{ "%.2f"|format(price|float) }}
+    </div>
+
+    <p class="date">Latest data date: {{ date }}</p>
+
+</section>
+
+
+<section style="padding:60px 8%; background:#111; text-align:center;">
+
+    <h2 style="color:#d4af37; font-size:32px;">
+        GOLD PRICE HISTORY
+    </h2>
+
+    <p style="color:#aaa; margin:15px;">
+        Historical Gold Price Movement
+    </p>
+
+    <div style="max-width:900px; margin:30px auto;">
+        <canvas id="goldChart"></canvas>
+    </div>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+fetch('/gold-data')
+.then(response => response.json())
+.then(data => {
+
+    new Chart(document.getElementById('goldChart'), {
+        type: 'line',
+
+        data: {
+            labels: data.dates,
+
+            datasets: [{
+                label: 'Gold Price (USD)',
+                data: data.prices,
+                borderColor: '#d4af37',
+                backgroundColor: 'rgba(212,175,55,0.15)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: { color: 'white' }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: { color: 'white' }
+                },
+                y: {
+                    ticks: { color: 'white' }
+                }
+            }
+        }
+    });
+
+});
+</script>
+
+<section style="background:#0b0b0b; padding:60px 8%; text-align:center;">
+
+    <h2 style="color:#d4af37; font-size:32px;">
+        GOLD MARKET STATISTICS
+    </h2>
+
+    <p style="color:#aaa; margin:15px;">
+        Historical Gold Market Analysis
+    </p>
+
+    <div style="display:flex; justify-content:center;
+                gap:25px; flex-wrap:wrap; margin-top:35px;">
+
+        <div style="background:#19160f; border:1px solid #80651c;
+                    padding:30px; width:230px; border-radius:15px;">
+
+            <h3 style="color:#d4af37;">HIGHEST PRICE</h3>
+            <h2 id="highest" style="color:white; margin-top:20px;">Loading...</h2>
+
+        </div>
+
+        <div style="background:#19160f; border:1px solid #80651c;
+                    padding:30px; width:230px; border-radius:15px;">
+
+            <h3 style="color:#d4af37;">LOWEST PRICE</h3>
+            <h2 id="lowest" style="color:white; margin-top:20px;">Loading...</h2>
+
+        </div>
+
+        <div style="background:#19160f; border:1px solid #80651c;
+                    padding:30px; width:230px; border-radius:15px;">
+
+            <h3 style="color:#d4af37;">AVERAGE PRICE</h3>
+            <h2 id="average" style="color:white; margin-top:20px;">Loading...</h2>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+fetch('/gold-stats')
+.then(response => response.json())
+.then(data => {
+
+    document.getElementById('highest').innerText =
+        '$' + data.highest.toLocaleString('en-US');
+
+    document.getElementById('lowest').innerText =
+        '$' + data.lowest.toLocaleString('en-US');
+
+    document.getElementById('average').innerText =
+        '$' + data.average.toLocaleString('en-US');
+
+})
+.catch(error => {
+    console.log("Statistics loading error:", error);
+});
+</script>
+
+<section class="about">
+
+    <h2>THE WORLD OF GOLD</h2>
+
+    <p>
+        Gold has always been one of the world's most valuable
+        assets. Understanding its market movements can help
+        people study price trends. GoldVision uses Python,
+        Machine Learning and historical market information
+        to analyze gold price direction.
+    </p>
+
+</section>
+
+<footer>
+    GoldVision | Gold Price Trend Prediction using Machine Learning
+</footer>
+
+</body>
+</html>

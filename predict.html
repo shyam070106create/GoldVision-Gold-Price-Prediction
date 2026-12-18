@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GoldVision | Prediction</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        nav {
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #39301c;
+        }
+
+        .logo {
+            color: #d4af37;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 75px auto;
+            padding: 50px 30px;
+            text-align: center;
+            background: #15130e;
+            border: 1px solid #80651c;
+            border-radius: 18px;
+            box-shadow: 0 0 30px #493b17;
+        }
+
+        h1 {
+            font-size: 38px;
+            color: #d4af37;
+            margin-bottom: 25px;
+        }
+
+        p {
+            color: #bbb;
+            line-height: 1.8;
+            font-size: 17px;
+            margin-bottom: 25px;
+        }
+
+        .gold-icon {
+            font-size: 85px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 16px 35px;
+            background: linear-gradient(45deg, #b8860b, #ffe08a);
+            color: black;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            color: #888;
+            padding: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">GOLDVISION</div>
+    <a href="/">Home</a>
+</nav>
+
+<div class="container">
+
+    <div class="gold-icon">🪙</div>
+
+    <h1>Gold Price Prediction</h1>
+
+    <p>
+        Welcome to the GoldVision Machine Learning Prediction System.
+    </p>
+
+    <p>
+        Our Random Forest model analyzes historical gold market
+        information using 11 features to predict whether the
+        gold price trend will increase or decrease.
+    </p>
+
+    <p>
+        Click below to analyze the latest available market data
+        and view the model's prediction.
+    </p>
+
+    <a href="/result" class="btn">
+        PREDICT GOLD TREND →
+    </a>
+
+</div>
+
+<footer>
+    GoldVision | Machine Learning Project
+</footer>
+
+</body>
+</html>
