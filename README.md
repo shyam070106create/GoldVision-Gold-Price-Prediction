@@ -71,3 +71,6 @@ To explore historical gold price trends and build a machine learning application
 Shyam Sundar
 
 **Project:** GoldVision – Gold Price Prediction using Machine Learning
+## Website Preview
+
+![GoldVision Home Page](home-page.png)
